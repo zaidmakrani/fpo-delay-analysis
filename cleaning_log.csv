@@ -1,0 +1,17 @@
+step,rows_or_cells_affected,result,note
+Remove duplicate orders (same order_id),580,"12,500 rows remain",
+Standardise region / customer_type / commodity labels,48,"5 regions, 6 customer types",label variants collapsed
+Recover missing region from hub,172,1 still missing,hub -> region is 1:1
+Recover missing customer_type from customer_id,309,0 still missing,each customer has one type
+"Parse 4 mixed date formats (ISO, dd-mm-yyyy, dd/mm/yyyy, dd Mon yyyy)",8,all 8 columns datetime64; 0 unparseable values,
+Fix dates ~30 years in the future (year typo),13,shifted back 30 years,
+Payment dates after the data snapshot (5 Dec 2026) -> blank,141,cannot have happened yet; treated as not yet received,
+Swap dispatch/delivery where delivery < dispatch,65,swapped back,
+Null any remaining out-of-sequence stage date,0,sequence order<=proc<=QC<=pack<=dispatch<=delivery holds,
+Convert kg -> quintal (qtl),505,all quantities in qtl,
+Negative quantity -> absolute value,12,sign typo,
+Quantity x10 typo (qty/implied_qty ~10) -> divide by 10,39,detected via order value cross-check,
+Impute missing quantity from order_value / unit price,145,3 still missing,
+Impute missing order value from qty x unit price,256,3 still missing,
+Impute missing farmers_involved (median farmers per qtl x qty),372,flagged by imputed flag,
+Canonicalise delay_reason free text,2494,6 categories (+ missing),
